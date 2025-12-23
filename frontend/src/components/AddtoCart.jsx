@@ -50,7 +50,7 @@ const AddToCartButton = ({
         transition hover:bg-slate-800
         active:scale-95 disabled:opacity-60"
     >
-      {loading ? "Adding..." : "Add to Cart 🛒"}
+      {loading ? "Adding..." : " 🛒 Cart  "}
     </button>
   );
 };

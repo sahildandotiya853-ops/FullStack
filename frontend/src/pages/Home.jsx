@@ -4,6 +4,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import Headar from "../components/Hedar.jsx";
 import Footer from "../components/Footer.jsx";
 import ProductDetail from "../components/ViewDetails.jsx";
+import AddToWishList from "../components/AddtoWishList.jsx";
+import AddToCartButton from "../components/AddtoCart.jsx";
+
 
 const Home = () => {
   const [data, setData] = useState(null);
@@ -25,7 +28,7 @@ const Home = () => {
         const result = await res.json();
         if (result.success) {
           console.log(result);
-          
+
           setProducts(result.products);
         }
       } catch (err) {
@@ -43,7 +46,7 @@ const Home = () => {
 
   return (
     <div className="relative min-h-screen overflow-hidden">
-      
+
       {/* BACKGROUND */}
       <div
         className="absolute inset-0 -z-10 bg-gradient-to-br
@@ -99,35 +102,39 @@ const Home = () => {
                   {products.map((product) => (
                     <motion.div
                       key={product.id}
-                      whileHover={{ y: -8 }}
-                      transition={{ type: "spring", stiffness: 300 }}
-                      className="group relative overflow-hidden rounded-3xl
-                                 bg-white/60 backdrop-blur-xl
-                                 ring-1 ring-black/5 shadow-xl"
+                      whileHover={{ y: -6 }}
+                      transition={{ type: "spring", stiffness: 260 }}
+                      className="group relative flex flex-col
+             overflow-hidden rounded-3xl
+             bg-white/70 backdrop-blur-xl
+             ring-1 ring-black/5 shadow-xl"
                     >
+                      {/* ❤️ WISHLIST (TOP RIGHT) */}
+                      <div className="absolute right-4 top-4 z-10">
+                        <AddToWishList
+                          productId={product.id}
+                          name={product.name}
+                          iUrl={product.image}
+                          price={product.price}
+                        />
+                      </div>
+
                       {/* IMAGE */}
                       <div className="relative h-48 overflow-hidden">
                         <img
                           src={product.image}
                           alt={product.name}
                           className="h-full w-full object-cover
-                                     transition-transform duration-700
-                                     group-hover:scale-110"
+                 transition-transform duration-700
+                 group-hover:scale-110"
                         />
-                        <div
-                          className="absolute inset-0 bg-gradient-to-t
-                                     from-black/40 via-black/10 to-transparent
-                                     opacity-0 group-hover:opacity-100
-                                     transition-opacity"
-                        />
+                        <div className="absolute inset-0 bg-gradient-to-t
+                    from-black/30 via-black/10 to-transparent" />
                       </div>
 
-                      {/* CONTENT */}
-                      <div className="p-5">
-                        <h3
-                          className="text-lg font-semibold text-slate-800
-                                     transition group-hover:text-indigo-600"
-                        >
+                      {/* INFO */}
+                      <div className="flex flex-1 flex-col p-5">
+                        <h3 className="text-lg font-semibold text-slate-800 line-clamp-1">
                           {product.name}
                         </h3>
 
@@ -136,9 +143,7 @@ const Home = () => {
                         </p>
 
                         <p
-                          className={`mt-1 text-xs font-semibold ${product.quantity > 0
-                            ? "text-green-600"
-                            : "text-red-600"
+                          className={`mt-1 text-xs font-semibold ${product.quantity > 0 ? "text-green-600" : "text-red-600"
                             }`}
                         >
                           {product.quantity > 0
@@ -146,20 +151,33 @@ const Home = () => {
                             : "Out of stock"}
                         </p>
 
-                        <button
-                          onClick={() => setDetails(product)}
-                          className="mt-5 w-full rounded-2xl
-                                     bg-gradient-to-r from-slate-900
-                                     to-slate-800 py-2.5
-                                     text-sm font-semibold text-white
-                                     shadow-lg transition-all
-                                     hover:from-indigo-600 hover:to-blue-600
-                                     active:scale-95"
-                        >
-                          View Details
-                        </button>
+                        {/* SPACER */}
+                        <div className="flex-1" />
+
+                        {/* ACTIONS (FIXED BOTTOM) */}
+                        <div className="mt-4 flex gap-3">
+                          <AddToCartButton
+                            productId={product.id}
+                            name={product.name}
+                            iUrl={product.image}
+                            price={product.price}
+                          />
+
+                          <button
+                            onClick={() => setDetails(product)}
+                            className="w-full rounded-xl
+                   border border-slate-200
+                   bg-white py-2
+                   text-sm font-semibold text-slate-700
+                   transition hover:bg-slate-100
+                   active:scale-95"
+                          >
+                            View
+                          </button>
+                        </div>
                       </div>
                     </motion.div>
+
                   ))}
                 </div>
               </motion.section>

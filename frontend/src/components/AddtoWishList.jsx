@@ -136,8 +136,8 @@ const AddToWishList = ({ productId, name, iUrl, price }) => {
       {loading
         ? "Saving..."
         : wishlisted
-        ? "Wishlisted"
-        : "Add to Wishlist"}
+        ? "Wishlist"
+        : "Wishlist"}
     </button>
   );
 };
